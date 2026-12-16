@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<title>Digital Clock</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #f5f2ea;
+  color: #294c3b;
+  padding: 25px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 350px;
+  margin: 0 auto 20px auto;
+}
+
+button {
+  padding: 14px 25px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #294c3b;
+  color: white;
+  font-size: 17px;
+}
+
+#timer {
+  font-size: 42px;
+  margin: 20px;
+}
+
+.help-card {
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.help-card h3 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.help-item {
+  margin-bottom: 12px;
+}
+
+.help-item strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.notice-box {
+  background: #f5f2ea;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+.notice-box strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.notice-box ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.notice-box li {
+  margin-bottom: 4px;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+<h2>Digital Clock</h2>
+<p id="phase">Ready</p>
+
+<div id="timer">25:00</div>
+
+<button onclick="startTimer()">Start 25 min</button>
+<button onclick="stopTimer()">Stop</button>
+
+<p id="status">Ready</p>
+</div>
+
+<div class="card help-card">
+<h3>웹사이트 사용 도움말</h3>
+
+<div class="help-item">
+<strong>1. 타이머 시작</strong>
+시작 버튼을 누르면 25분 집중 타이머가 시작됩니다. 타이머의 남은 시간은 웹사이트에서 확인할 수 있습니다.
+</div>
+
+<div class="help-item">
+<strong>2. 집중 시간 종료</strong>
+집중 시간이 끝나면 부저가 4회 울리고, 별도의 조작 없이 5분 휴식 타이머가 자동으로 시작됩니다.
+</div>
+
+<div class="help-item">
+<strong>3. 휴식 시간 종료</strong>
+휴식 시간이 끝나면 부저가 계속 울립니다. 스마트폰 웹사이트에서 정지 버튼을 눌러 알림을 종료할 수 있습니다.
+</div>
+
+<div class="help-item">
+<strong>4. 타이머 정지</strong>
+진행 중인 타이머를 중단하고 싶을 때 정지 버튼을 누르면 타이머가 종료되고 일반 시계 화면으로 돌아갑니다.
+</div>
+
+<div class="help-item">
+<strong>5. 연결 안내</strong>
+스마트폰과 디지털 시계가 동일한 Wi-Fi 네트워크에 연결되어 있어야 웹사이트에서 타이머를 제어할 수 있습니다.
+</div>
+
+<div class="notice-box">
+<strong>사용 전 확인사항</strong>
+<ul>
+<li>타이머를 사용하기 전에 Wi-Fi 연결 상태를 확인해 주세요.</li>
+<li>집중 시간은 25분, 휴식 시간은 5분으로 설정되어 있습니다.</li>
+<li>휴식 종료 후에는 정지 버튼을 눌러야 부저가 꺼집니다.</li>
+</ul>
+</div>
+</div>
+
+<script>
+async function updateStatus() {
+  try {
+    const response = await fetch('/status');
+    const data = await response.json();
+
+    document.getElementById('timer').innerText = data.time;
+    document.getElementById('status').innerText = data.status;
+    document.getElementById('phase').innerText = data.phase;
+  } catch (error) {
+    document.getElementById('status').innerText = 'Connection Error';
+  }
+}
+
+async function startTimer() {
+  await fetch('/start');
+  updateStatus();
+}
+
+async function stopTimer() {
+  await fetch('/stop');
+  updateStatus();
+}
+
+setInterval(updateStatus, 500);
+updateStatus();
+</script>
+
+</body>
+</html>
