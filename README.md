@@ -3,7 +3,7 @@
 ESP8266과 I2C 16x2 LCD, DHT11 온습도 센서, 부저를 활용하여 제작한 스마트 디지털 시계 및 웹 제어 뽀모도로 타이머 프로젝트입니다.
 
 ## 시연 영상 (YouTube)
-- 영상 링크: https://youtube.com/shorts/PjUJIoZYWa8?si=LqG096lnvnS7DlQu
+- 영상 링크: https://youtu.be/cvyu_5-LcXA?si=DqUp2qYJ06JPrpCE
 
 ## 주요 기능
 - **실시간 시계 및 환경 정보 표시**: NTP 서버 동기화를 통한 한국 시간(KST) 날짜/시간, 실내 온도/습도, Wi-Fi 연결 상태(IP 주소)를 5초 간격으로 순환 표시
